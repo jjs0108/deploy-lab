@@ -8,3 +8,13 @@ test('입력 검증: 문자열·공백·경계·trim', () => {
   assert.equal(validate('a'.repeat(RULES.maxLength)).text.length,RULES.maxLength)
   assert.ok(validate('a'.repeat(RULES.minLength-1)).error)
 })
+test('002-length-limit: trim 후 1~20자 (한글·영문 경계)', () => {
+  assert.equal(RULES.maxLength,20)
+  for (const ch of ['a','가']) {
+    assert.ok(validate('').error)
+    assert.equal(validate(ch).text,ch)
+    assert.equal(validate(ch.repeat(20)).text.length,20)
+    assert.ok(validate(ch.repeat(21)).error)
+    assert.equal(validate(`  ${ch.repeat(20)}  `).text.length,20)
+  }
+})
