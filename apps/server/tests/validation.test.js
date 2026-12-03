@@ -8,13 +8,24 @@ test('입력 검증: 문자열·공백·경계·trim', () => {
   assert.equal(validate('a'.repeat(RULES.maxLength)).text.length,RULES.maxLength)
   assert.ok(validate('a'.repeat(RULES.minLength-1)).error)
 })
-test('002-length-limit: trim 후 1~20자 (한글·영문 경계)', () => {
+test('002-length-limit: 최대 20자 유지 (한글·영문 경계, 1자 허용은 003에서 대체)', () => {
   assert.equal(RULES.maxLength,20)
   for (const ch of ['a','가']) {
     assert.ok(validate('').error)
-    assert.equal(validate(ch).text,ch)
     assert.equal(validate(ch.repeat(20)).text.length,20)
     assert.ok(validate(ch.repeat(21)).error)
     assert.equal(validate(`  ${ch.repeat(20)}  `).text.length,20)
+  }
+})
+test('003-min-length: trim 후 2~20자 (한글·영문 경계, 최대20자 회귀)', () => {
+  assert.equal(RULES.minLength,2)
+  assert.equal(RULES.maxLength,20)
+  for (const ch of ['a','가']) {
+    assert.ok(validate(ch).error)
+    assert.ok(validate(`  ${ch}  `).error)
+    assert.equal(validate(ch.repeat(2)).text,ch.repeat(2))
+    assert.equal(validate(` ${ch.repeat(2)} `).text,ch.repeat(2))
+    assert.equal(validate(ch.repeat(20)).text.length,20)
+    assert.ok(validate(ch.repeat(21)).error)
   }
 })

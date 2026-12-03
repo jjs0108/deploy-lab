@@ -1,6 +1,6 @@
-// 002-length-limit: maxLength 20 (_docs/tasks/002-length-limit/specs/behavior.md). M17: minLength를 2로. 먼저 스펙을 읽으세요.
-export const RULES = Object.freeze({ minLength: 1, maxLength: 20 })
-export const RELEASE = '002-length-limit'
+// 003-min-length: trim 후 2~20자 (_docs/tasks/003-min-length/specs/behavior.md). 서버 검증이 최종 판단.
+export const RULES = Object.freeze({ minLength: 2, maxLength: 20 })
+export const RELEASE = '003-min-length'
 export function validate(body) {
   if (typeof body !== 'string') return { error: 'body는 문자열이어야 합니다' }
   const text = body.trim()
